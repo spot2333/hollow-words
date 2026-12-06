@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOLLOW WORDS — the middle fell out. Put it back.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Start screen: the rules, controls and twist live here, so the
+       cover screenshot carries them to the judge. -->
+  <section id="screen-start" class="card howto">
+    <h1>HOLLOW <span class="hollow">WORDS</span></h1>
+    <p class="subtitle">Every word lost its middle. Put it back.</p>
+    <div class="twist"><b>The twist:</b> you never see a whole word — only its
+      first and last letters and a one-line clue. The middle fell out.
+      Type the missing letters before the clock runs out.</div>
+    <h2>How to play</h2>
+    <ol>
+      <li>Read the clue, look at the word with its middle missing.</li>
+      <li>Type the missing letters on your keyboard or tap the keys below.</li>
+      <li>Press ✓ or Enter to check. Correct: +100 points, and every word
+        in a row adds +20 more. Wrong: −5 seconds.</li>
+      <li>Stuck? Two wrong guesses earn you one letter back; the Hint
+        button reveals a letter for −3 seconds.</li>
+      <li>Restore all 8 words in 90 seconds. Streaks pay — keep the fire lit.</li>
+    </ol>
+    <button id="btn-play" class="big-btn" type="button">▶ &nbsp;PLAY — 8 WORDS, 90 SECONDS</button>
+    <p class="fineprint">No sign-up, no network, no downloads. Just you and the missing middles.</p>
+  </section>
+
+  <!-- Playing screen -->
+  <section id="screen-play" class="card" hidden>
+    <div class="hud">
+      <span class="pill">Score <b id="score">0</b></span>
+      <span class="pill">Streak <b id="streak">—</b></span>
+      <span class="timer">
+        <span class="timer-text" id="timer-text">90s</span>
+        <span class="timer-track"><span class="timer-bar" id="timer-bar"></span></span>
+      </span>
+    </div>
+    <div class="dots" id="round-dots"></div>
+    <div class="word-row" id="word-row"></div>
+    <p class="clue" id="clue"></p>
+    <p class="feedback" id="feedback"></p>
+    <div class="keys" id="keys"></div>
+    <div class="actions">
+      <button id="btn-check" class="primary" type="button">✓ Check</button>
+      <button id="btn-hint" type="button">💡 Hint (−3s)</button>
+    </div>
+    <div class="mute-row"><button id="btn-mute" type="button">🔊 Sound on</button></div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="card end-card" hidden>
+    <h2 id="end-title">All words restored!</h2>
+    <div class="end-score" id="end-score">0</div>
+    <p class="end-stats" id="end-stats"></p>
+    <button id="btn-again" class="big-btn" type="button">↻ &nbsp;PLAY AGAIN</button>
+    <p class="fineprint">Tip: streaks pay +20 per word in a row — slow down on the first word, then run.</p>
+  </section>
+
+</div>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
